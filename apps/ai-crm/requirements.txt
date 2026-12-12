@@ -1,0 +1,4 @@
+starlette==1.10.0
+uvicorn==0.56.0
+psycopg[binary,pool]==3.3.10
+httpx==0.29.0

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - AI CRM</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="login">
+<main class="card narrow">
+  <h1>AI CRM</h1>
+  <form id="f" data-mode="{{MODE}}">
+    <label id="lbl" for="v"></label>
+    <input id="v" required autocomplete="off">
+    <button type="submit">Sign in</button>
+    <p id="msg" role="status" class="muted"></p>
+  </form>
+</main>
+<script>
+const f = document.getElementById('f'), v = document.getElementById('v'), magic = f.dataset.mode === 'magic';
+document.getElementById('lbl').textContent = magic ? 'Your email' : 'Admin token (printed once in the app log)';
+v.type = magic ? 'email' : 'password';
+f.onsubmit = async (e) => {
+  e.preventDefault();
+  const r = await fetch('/login', {method: 'POST', headers: {'content-type': 'application/json'},
+    body: JSON.stringify(magic ? {email: v.value} : {token: v.value})});
+  const j = await r.json();
+  if (r.ok && !magic) location.href = '/';
+  document.getElementById('msg').textContent = j.note || j.error || '';
+};
+</script>
+</body>
+</html>

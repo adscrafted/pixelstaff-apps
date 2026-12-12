@@ -1,0 +1,50 @@
+{
+  "slug": "ai-crm",
+  "type": "team",
+  "title": "AI CRM Team",
+  "summary": "Four agents that keep a self-filling CRM correct, draft lead replies and follow-ups, prep meetings and write a morning brief. Drafts only.",
+  "vertical": "sales",
+  "tier": "paid",
+  "tags": [
+    "crm",
+    "sales",
+    "pipeline",
+    "follow-up",
+    "meeting-prep",
+    "gmail"
+  ],
+  "requires_mcp": [
+    "gmail",
+    "google-calendar"
+  ],
+  "runtimes": [
+    "openbot"
+  ],
+  "skills": [
+    "crm-team-rules",
+    "follow-up",
+    "lead-reply",
+    "meeting-prep",
+    "morning-brief",
+    "organize-account",
+    "pipeline-question",
+    "win-loss"
+  ],
+  "job": "Keep my CRM up to date and tell me who to follow up with",
+  "outcomes": [
+    "Companies, people and deals filled from your mail and calendar, every value with the quote it came from.",
+    "Reply and follow-up drafts in your mailbox drafts and one-page prep before each external meeting.",
+    "A morning brief with today's three most important things. Nothing is ever sent for you."
+  ],
+  "examples": [
+    "Which open deals over $10k have been quiet for two weeks?",
+    "Prep me for tomorrow's call with the buyer at acme.example.",
+    "Draft replies to the new leads from this week."
+  ],
+  "changelog": [
+    {
+      "date": "2026-12-12",
+      "note": "First release."
+    }
+  ]
+}
